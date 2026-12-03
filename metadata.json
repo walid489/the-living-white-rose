@@ -1,0 +1,6 @@
+{
+  "name": "The Living White Rose — For Orni",
+  "description": "An intimate, cinematic 3D botanical sculpture of a living ivory-white rose crafted as a digital flower gift for Orni.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#111622" />
+      <stop offset="65%" stop-color="#07090f" />
+      <stop offset="100%" stop-color="#030407" />
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="36%">
+      <stop offset="0%" stop-color="#dfe6f7" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#dfe6f7" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="petalLight" x1="25%" y1="10%" x2="80%" y2="95%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#f5f1e8" />
+      <stop offset="100%" stop-color="#ded4c2" />
+    </linearGradient>
+    <linearGradient id="petalLeft" x1="15%" y1="15%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#f7f4ec" />
+      <stop offset="65%" stop-color="#e5ded0" />
+      <stop offset="100%" stop-color="#cbc0ab" />
+    </linearGradient>
+    <linearGradient id="petalRight" x1="85%" y1="15%" x2="10%" y2="90%">
+      <stop offset="0%" stop-color="#faf8f3" />
+      <stop offset="65%" stop-color="#e7e0d2" />
+      <stop offset="100%" stop-color="#ccc0aa" />
+    </linearGradient>
+    <linearGradient id="sepal" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#2e4a32" />
+      <stop offset="100%" stop-color="#192b1c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep midnight-black circular badge with delicate hairline rim -->
+  <circle cx="32" cy="32" r="30.5" fill="url(#bg)" stroke="rgba(248,245,239,0.22)" stroke-width="1" />
+  <circle cx="32" cy="30" r="22" fill="url(#glow)" />
+
+  <!-- Subtle stem & calyx sepals cradling the white rosebud -->
+  <path d="M32 48.5 C31.6 52 32 54.5 32.3 57.5" fill="none" stroke="#223825" stroke-width="2.1" stroke-linecap="round" />
+  <path d="M32 49 C27 48 22.5 44.8 20.8 40.5 C24.5 43.2 28.4 44.5 32 45.2 Z" fill="url(#sepal)" />
+  <path d="M32 49 C37 48 41.5 44.8 43.2 40.5 C39.5 43.2 35.6 44.5 32 45.2 Z" fill="url(#sepal)" />
+
+  <!-- Left & right embracing ivory-white outer bud petals -->
+  <path d="M32 46.5 C23 45.5 19.2 37.2 20.6 26.8 C21.5 21 24.8 18.2 27.6 19.8 C29.8 21.1 30.8 29.2 32 46.5 Z" fill="url(#petalLeft)" />
+  <path d="M32 46.5 C41 45.5 44.8 37.2 43.4 26.8 C42.5 21 39.2 18.2 36.4 19.8 C34.2 21.1 33.2 29.2 32 46.5 Z" fill="url(#petalRight)" />
+
+  <!-- Central scrolled pure white rosebud heart -->
+  <path d="M32 46.8 C25 45.2 23.4 35.5 25.4 24.2 C26.6 17.5 30 13.8 32 13.8 C34 13.8 37.4 17.5 38.6 24.2 C40.6 35.5 39 45.2 32 46.8 Z" fill="url(#petalLight)" />
+
+  <!-- Delicate inner petal spiral fold & soft moonlight rim -->
+  <path d="M27.8 24.5 C28.8 18.8 33.4 17.6 35.6 21.6 C37.2 24.5 35.8 30.2 32.1 31.8 C29.6 32.8 27.2 29.8 28.6 26.2" fill="none" stroke="rgba(182,168,144,0.48)" stroke-width="1.05" stroke-linecap="round" />
+  <path d="M25.6 25.8 C26.6 19.2 29.8 15 32 14.5 C34.2 15 37.2 18.8 38.3 25" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="0.75" stroke-linecap="round" />
+</svg>

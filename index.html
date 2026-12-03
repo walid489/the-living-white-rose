@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>The Living White Rose — For Orni</title>
+    <meta
+      name="description"
+      content="An intimate, cinematic 3D botanical sculpture of a living ivory-white rose crafted as a digital flower gift for Orni."
+    />
+    <meta property="og:title" content="The Living White Rose — For Orni" />
+    <meta
+      property="og:description"
+      content="An intimate, cinematic 3D botanical sculpture of a living ivory-white rose crafted as a digital flower gift for Orni."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <!-- WebGL Viewport Container -->
+      <div id="canvas-stage" class="canvas-stage" aria-label="Interactive 3D White Rose for Orni"></div>
+
+      <!-- Graceful WebGL Fallback -->
+      <div id="webgl-fallback" class="webgl-fallback" hidden>
+        <div class="fallback-card">
+          <p class="fallback-eyebrow">For Orni</p>
+          <h1 class="fallback-title">The Living White Rose</h1>
+          <p class="fallback-copy">
+            Your browser could not initialize hardware 3D graphics. Please enable WebGL or open this gift in a modern browser to experience the living bloom.
+          </p>
+        </div>
+      </div>
+
+      <!-- Atmospheric Edge Vignette (CSS Layer, pointer-events: none) -->
+      <div class="stage-vignette" aria-hidden="true"></div>
+
+      <!-- Top Dedication Header -->
+      <header id="dedication-header" class="dedication-header">
+        <div class="dedication-lockup">
+          <span class="dedication-kicker">For Orni</span>
+          <h1 class="dedication-title">The Living White Rose</h1>
+        </div>
+      </header>
+
+      <!-- Subtle Interactive Whisper Prompt (fades after first interaction) -->
+      <p id="whisper-hint" class="whisper-hint" aria-live="polite">
+        Drag to turn &middot; Touch petals to awaken
+      </p>
+
+      <!-- Cinematic Silence Opening Overlay -->
+      <section id="intro-overlay" class="intro-overlay" aria-label="Opening moment">
+        <div class="intro-content">
+          <p id="intro-quote" class="intro-quote">
+            Some beautiful things deserve a moment of silence.
+          </p>
+          <button id="intro-cta" class="intro-cta" type="button">
+            Let the rose bloom <span class="intro-cta-spark" aria-hidden="true">✨</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Personalized Ending Dedication (revealed softly after full bloom) -->
+      <section
+        id="ending-dedication"
+        class="ending-dedication"
+        aria-label="Personal message for Orni"
+        hidden
+      >
+        <div class="ending-content">
+          <p class="ending-name">For Orni</p>
+          <p class="ending-message">
+            A little white rose,<br />
+            to bring a little happiness to your day.
+          </p>
+          <p class="ending-subline">
+            May your life always bloom with beautiful moments.
+          </p>
+          <button id="bloom-again-btn" class="ending-cta" type="button">
+            Bloom Again <span class="ending-cta-rose" aria-hidden="true">🌹</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Collapsible Minimal Control Dock -->
+      <div id="dock-wrapper" class="dock-wrapper is-prelaunch">
+        <button
+          id="dock-toggle"
+          class="dock-toggle"
+          type="button"
+          aria-expanded="true"
+          aria-controls="control-dock"
+          title="Hide controls (H)"
+        >
+          <span class="dock-toggle-chevron" aria-hidden="true">&#9662;</span>
+          <span id="dock-toggle-label">Hide Controls</span>
+        </button>
+
+        <nav id="control-dock" class="control-dock" aria-label="Rose sculpture controls">
+          <!-- Bloom Stage Control -->
+          <div class="dock-group dock-group-bloom">
+            <label for="bloom-slider" class="dock-label">Bloom</label>
+            <input
+              id="bloom-slider"
+              class="bloom-slider"
+              type="range"
+              min="0"
+              max="1"
+              step="0.005"
+              value="0"
+              aria-label="Rose bloom openness"
+            />
+          </div>
+
+          <div class="dock-divider" aria-hidden="true"></div>
+
+          <!-- Atmosphere Light Presets -->
+          <div class="dock-group" role="group" aria-label="Lighting mood">
+            <button type="button" class="dock-btn is-active" data-mood="moonlight">Moonlight</button>
+            <button type="button" class="dock-btn" data-mood="candlelight">Candlelight</button>
+            <button type="button" class="dock-btn" data-mood="dawn">First Light</button>
+          </div>
+
+          <div class="dock-divider" aria-hidden="true"></div>
+
+          <!-- Living Actions -->
+          <div class="dock-group">
+            <button id="replay-btn" type="button" class="dock-btn">Replay</button>
+            <button id="breeze-btn" type="button" class="dock-btn">Gentle Breeze</button>
+            <button
+              id="sound-btn"
+              type="button"
+              class="dock-btn"
+              aria-pressed="false"
+              aria-label="Toggle background piano music"
+            >
+              Music Off
+            </button>
+            <button id="letter-btn" type="button" class="dock-btn dock-btn-accent">Note for Orni</button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Serene Dedication Letter Overlay -->
+      <section
+        id="letter-overlay"
+        class="letter-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="letter-heading"
+        hidden
+      >
+        <div class="letter-backdrop" id="letter-backdrop"></div>
+        <article class="letter-card">
+          <p class="letter-kicker">A quiet keepsake</p>
+          <h2 id="letter-heading" class="letter-heading">For Orni</h2>
+          <div class="letter-body">
+            <p>
+              Some flowers fade within a few days, leaving only memory behind. This white rose was shaped in light and motion so it can keep breathing quietly whenever you return to it.
+            </p>
+            <p>
+              May its calm ivory petals remind you of grace, warmth, and every gentle moment worth holding close.
+            </p>
+          </div>
+          <div class="letter-footer">
+            <span class="letter-signature">Always luminous</span>
+            <button id="letter-close" type="button" class="letter-close-btn">Return to the Rose</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
